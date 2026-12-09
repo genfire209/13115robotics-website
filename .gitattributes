@@ -7,3 +7,4 @@
 *.wasm binary
 *.otf binary
 *.ttf binary
+*.glb binary
