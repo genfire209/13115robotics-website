@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTC team page</title>
+<link rel="icon" type="image/png" href="/telemetry/favicon.png">
+<link rel="apple-touch-icon" href="/telemetry/icons/Icon-192.png">
+<meta name="description" content="An FTC team on Telemetry: who they are, their next meets and results.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline';
+  img-src 'self'; connect-src https://sqjxfmsxrrudseajzide.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin">
+<style>
+  .made { display: none; } /* this page is another team's; the footer says who makes Telemetry */
+  .about { white-space: pre-line; }
+  .rows { list-style: none; padding: 0; margin: 0; }
+  .rows li { padding: 12px 0; border-bottom: 1px solid #32323C; margin: 0; }
+  .rows li:last-child { border-bottom: 0; }
+  .rows strong, .rows span { display: block; overflow-wrap: anywhere; }
+  .rows span { color: #9A9AA5; }
+  h1, .about { overflow-wrap: anywhere; }
+</style>
+<script src="page.js" defer></script>
+<style>
+  :root {
+    --bg: #0E0E12;        /* the app's background */
+    --surface: #1A1A20;   /* cards */
+    --text: #F5F5F7;      /* 18.2:1 on --bg */
+    --muted: #9A9AA5;     /* 6.9:1 on --bg */
+    --red: #FF3B57;       /* team red for text and marks: 5.5:1 on --bg */
+    --outline: #32323C;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  header { position: relative; border-bottom: 1px solid var(--outline); background: var(--surface); }
+  .bar { max-width: 760px; margin: 0 auto; padding: 20px 16px 18px; }
+  .app { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .14em; font-size: 15px; }
+  .mark { width: 32px; height: 32px; flex: none; }
+  h1 { margin: 10px 0 0; font-size: 30px; line-height: 1.2; }
+  .made {
+    position: absolute; top: 12px; right: 16px;
+    color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  .made b { color: var(--red); font-weight: 800; }
+  main { max-width: 760px; margin: 0 auto; padding: 8px 16px 48px; }
+  h2 { margin: 36px 0 8px; font-size: 21px; line-height: 1.3; }
+  h2::before { content: ""; display: block; width: 28px; height: 3px; background: var(--red); border-radius: 2px; margin-bottom: 10px; }
+  p, li { max-width: 68ch; }
+  ul { padding-left: 1.2em; }
+  li { margin: 6px 0; }
+  strong { color: #FFFFFF; }
+  a { color: var(--red); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 2px; }
+  .table { overflow-x: auto; margin: 12px 0; border: 1px solid var(--outline); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--outline); }
+  th { background: var(--surface); color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  tr:last-child td { border-bottom: 0; }
+  .effective { color: var(--muted); }
+  .lede { font-size: 19px; }
+  nav.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
+  nav.links a {
+    display: inline-block; padding: 12px 18px; border-radius: 12px; text-decoration: none; font-weight: 700;
+    background: var(--surface); border: 1px solid var(--outline); color: var(--text);
+  }
+  nav.links a.primary { background: #D61F3A; border-color: #D61F3A; color: #FFFFFF; } /* white on it: 5.1:1 */
+  /* The computer version only opens on computers: phones and tablets don't get the button. */
+  @media (pointer: coarse) { nav.links a.computer { display: none; } }
+  .back { color: var(--muted); font-size: 15px; }
+  footer { max-width: 760px; margin: 0 auto; padding: 0 16px 40px; color: var(--muted); font-size: 14px; }
+  /* Phones: each table row is a card, every value labelled, so nothing is cut off. */
+  @media (max-width: 640px) {
+    .table { border: 0; overflow: visible; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    tr { border: 1px solid var(--outline); border-radius: 12px; margin: 10px 0; background: var(--surface); }
+    td { border: 0; padding: 4px 14px; }
+    td:first-child { padding-top: 12px; font-weight: 700; }
+    td:last-child { padding-bottom: 12px; }
+    td:not(:first-child)::before {
+      content: attr(data-label); display: block; color: var(--muted);
+      font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin-top: 4px;
+    }
+  }
+  @media (max-width: 420px) {
+    .made { position: static; display: block; padding: 10px 16px 0; text-align: right; }
+    h1 { font-size: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="made">by <b>FTC Team 13115</b></span>
+  <div class="bar">
+    <a class="app" href="../" style="color: inherit; text-decoration: none;"><img class="mark" src="/telemetry/logo.svg" alt="" width="32" height="32">TELEMETRY</a>
+    <h1>FTC team</h1>
+  </div>
+</header>
+<main data-email="telemetry.ftc13115@gmail.com">
+<p>Loading...</p><noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+<footer>Telemetry is free, made by students on FTC Team 13115, Brave Robotics. It isn't made by or affiliated with <i>FIRST</i>.
+Questions: <a href="mailto:telemetry.ftc13115@gmail.com">telemetry.ftc13115@gmail.com</a> · <a href="https://13115robotics.com/">13115robotics.com</a>
+<p><a href="https://ftc-events.firstinspires.org/services/API">Event Data provided by <i>FIRST</i></a>.
+<i>FIRST</i>®, <i>FIRST</i>® Robotics Competition, and <i>FIRST</i>® Tech Challenge, are registered trademarks of
+<i>FIRST</i>® (www.firstinspires.org) which is not overseeing, involved with, or responsible for this activity, product,
+or service.</p></footer>
+</body>
+</html>
